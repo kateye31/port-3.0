@@ -418,9 +418,11 @@ document.addEventListener('room:pick', e => {
 const start = location.hash.slice(1);
 if (start && sectionById(start)) go(start, { push: false }); else goHome({ push: false });
 (async () => {
+  const pct = $('#room-pct');
+  const setProgress = p => { pct.textContent = `${Math.floor(Math.min(1, p) * 100)}%`; };
   try {
     const { createRoom } = await import('./room.js');
-    room = await createRoom({ canvas: $('#room-canvas') });
+    room = await createRoom({ canvas: $('#room-canvas'), onProgress: setProgress });
     room.onAnchors(placeHotspots);
     syncScreen();
     tickClock();
@@ -431,4 +433,5 @@ if (start && sectionById(start)) go(start, { push: false }); else goHome({ push:
     body.classList.add('no-room');
     body.dataset.room = 'failed';
   }
+  setTimeout(() => $('#room-loading').remove(), 600);
 })();

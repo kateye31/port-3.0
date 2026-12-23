@@ -56,6 +56,28 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5
 [data-room="ready"] #room-canvas { opacity: 1; }
 .no-room .stage { background: url(assets/drawn/sketch.webp) 70% 55% / auto 70vh no-repeat; }
 
+/* While the room loads, a small note sits where it will appear: the folding triangle from
+   css-loaders.com (shapes #2) and a count. The fold is done with transforms rather than
+   clip-path so it stays smooth while the room is being built. */
+.room-loading {
+  position: fixed; left: 68%; top: 52%; z-index: 1; translate: -50% -50%; display: flex; align-items: center; gap: 10px; margin: 0;
+  font: 19px/1 var(--hand); color: var(--ink-soft); white-space: nowrap; pointer-events: none; transition: opacity .4s var(--out), visibility 0s .4s;
+}
+[data-room] .room-loading { opacity: 0; visibility: hidden; }
+@media (max-width: 759px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) { .room-loading { left: 50%; top: 66%; } }
+.loader-tri { flex: none; width: 26px; aspect-ratio: 1; background: #25b09b; clip-path: polygon(0 0, 100% 0, 100% 100%); will-change: transform; animation: loader-fold 2s infinite cubic-bezier(.3, 1, 0, 1); }
+@keyframes loader-fold {
+  0%      { transform: rotate(0deg)    translateX(0)    skewX(0deg); }
+  25%     { transform: rotate(0deg)    translateX(-50%) skewX(-45deg); }
+  25.01%  { transform: rotate(-90deg)  translateX(0)    skewX(0deg); }
+  50%     { transform: rotate(-90deg)  translateX(-50%) skewX(-45deg); }
+  50.01%  { transform: rotate(-180deg) translateX(0)    skewX(0deg); }
+  75%     { transform: rotate(-180deg) translateX(-50%) skewX(-45deg); }
+  75.01%  { transform: rotate(-270deg) translateX(0)    skewX(0deg); }
+  100%    { transform: rotate(-270deg) translateX(-50%) skewX(-45deg); }
+}
+@media (prefers-reduced-motion: reduce) { .loader-tri { animation: none; } }
+
 /* ---------- top bar ---------- */
 .topbar {
   position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between;
