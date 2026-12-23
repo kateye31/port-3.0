@@ -52,36 +52,9 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5
 
 /* ---------- the room ---------- */
 .stage { position: fixed; inset: 0; }
-#room-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#room-canvas { display: block; width: 100%; height: 100%; touch-action: none; opacity: 0; transition: opacity .6s var(--out); }
+[data-room="ready"] #room-canvas { opacity: 1; }
 .no-room .stage { background: url(assets/drawn/sketch.webp) 70% 55% / auto 70vh no-repeat; }
-
-/* ---------- loader: my sketch draws itself, then hands over to the real room ---------- */
-.loader {
-  position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 18px;
-  background: var(--ground); transition: opacity .8s var(--out), visibility 0s .8s;
-}
-/* Only the number moves while things load. At 100% the sketch fades in, then the loader fades away to the room. */
-.loader-sketch { width: min(52vh, 72vw); opacity: 0; transition: opacity .45s var(--out), transform .9s var(--out), filter .9s var(--out); }
-.loader.full .loader-sketch { opacity: 1; }
-.loader-note { display: flex; align-items: center; gap: 12px; margin: 0; font: 22px/1 var(--hand); color: var(--ink-soft); }
-/* The folding triangle from css-loaders.com (shapes #2), beside the count. The original
-   animates clip-path, which the browser runs on the main thread, so it stalls while the
-   room is being built. Here the outline stays fixed and each quarter is a shear along one
-   edge, the same fold done with transforms, which the compositor keeps smooth. */
-.loader-tri { flex: none; width: 40px; aspect-ratio: 1; background: #25b09b; clip-path: polygon(0 0, 100% 0, 100% 100%); will-change: transform; animation: loader-fold 2s infinite cubic-bezier(.3, 1, 0, 1); }
-@keyframes loader-fold {
-  0%      { transform: rotate(0deg)    translateX(0)    skewX(0deg); }
-  25%     { transform: rotate(0deg)    translateX(-50%) skewX(-45deg); }
-  25.01%  { transform: rotate(-90deg)  translateX(0)    skewX(0deg); }
-  50%     { transform: rotate(-90deg)  translateX(-50%) skewX(-45deg); }
-  50.01%  { transform: rotate(-180deg) translateX(0)    skewX(0deg); }
-  75%     { transform: rotate(-180deg) translateX(-50%) skewX(-45deg); }
-  75.01%  { transform: rotate(-270deg) translateX(0)    skewX(0deg); }
-  100%    { transform: rotate(-270deg) translateX(-50%) skewX(-45deg); }
-}
-@media (prefers-reduced-motion: reduce) { .loader-tri { animation: none; } }
-body:not([data-view="loading"]) .loader { opacity: 0; visibility: hidden; }
-body:not([data-view="loading"]) .loader-sketch { transform: scale(1.12); filter: blur(6px); }
 
 /* ---------- top bar ---------- */
 .topbar {

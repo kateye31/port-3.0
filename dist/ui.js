@@ -414,38 +414,21 @@ document.addEventListener('room:pick', e => {
   go(section.id);
 });
 
+// The page opens right away; the 3D room fades in behind it once it has loaded.
 const start = location.hash.slice(1);
-function reveal() {
-  body.dataset.view = 'home';
-  if (start && sectionById(start)) go(start, { push: false }); else goHome({ push: false });
-  setTimeout(() => $('#loader').remove(), reduced ? 0 : 900);
-}
+if (start && sectionById(start)) go(start, { push: false }); else goHome({ push: false });
 (async () => {
-  const pct = $('#loader-pct');
-  // The number counts up toward the real progress instead of jumping to it.
-  let real = 0, shown = 0, counted;
-  const full = new Promise(ok => { counted = ok; });
-  const setProgress = p => { real = Math.max(real, Math.min(1, p)); };
-  (function count() {
-    shown = reduced ? real : Math.min(real, shown + Math.max(.006, (real - shown) * .07));
-    pct.textContent = `${Math.floor(shown * 100)}%`;
-    if (shown >= 1) { $('#loader')?.classList.add('full'); counted(); } else requestAnimationFrame(count);
-  })();
   try {
     const { createRoom } = await import('./room.js');
-    room = await createRoom({ canvas: $('#room-canvas'), onProgress: setProgress });
-    setProgress(1);
+    room = await createRoom({ canvas: $('#room-canvas') });
     room.onAnchors(placeHotspots);
     syncScreen();
     tickClock();
-    // Count to 100, show the sketch for a beat, then hand over to the real room.
-    await full;
-    setTimeout(reveal, reduced ? 0 : 700);
+    if (current) room.goTo(current); else room.home();
+    body.dataset.room = 'ready';
   } catch (error) {
     console.error('The 3D room could not open', error);
-    setProgress(1);   // lets the counter finish and stop
     body.classList.add('no-room');
-    $('#loader-text').textContent = 'the 3D room needs WebGL, so here is the paper version';
-    setTimeout(reveal, 1200);
+    body.dataset.room = 'failed';
   }
 })();

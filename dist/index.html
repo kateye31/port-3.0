@@ -11,20 +11,14 @@
   <link rel="icon" type="image/png" href="assets/drawn/star-cat-icon.png">
   <link rel="preload" href="assets/fonts/ChewyPro.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/KatrinaHand.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="assets/drawn/sketch.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
-<body data-view="loading">
+<body data-view="home">
   <a class="skip" href="#panel">Skip to the content</a>
 
   <div class="stage" id="stage">
     <canvas id="room-canvas" aria-label="Katrina's 3D bedroom. Click an object to open a section; drag to look around."></canvas>
-  </div>
-
-  <div class="loader" id="loader" role="status" aria-live="polite">
-    <div class="loader-sketch"><img src="assets/drawn/sketch.webp" alt="" width="870" height="1014"></div>
-    <p class="loader-note"><span class="loader-tri" aria-hidden="true"></span><span id="loader-text">unpacking the room</span> <span id="loader-pct" class="tabular">0%</span></p>
   </div>
 
   <header class="topbar">

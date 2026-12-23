@@ -7,7 +7,7 @@ const touch = Number(w) < 700;
 const p = await b.newPage({ viewport: { width: +w, height: +h }, hasTouch: touch, isMobile: touch });
 const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('response', r => r.status() >= 400 && errs.push(r.status() + ' ' + r.url())); p.on('pageerror', e => errs.push(e.message));
 await p.goto('http://localhost:5174/');
-await p.waitForFunction(() => document.body.dataset.view !== 'loading', null, { timeout: 120000 });
+await p.waitForFunction(() => document.body.dataset.room, null, { timeout: 120000 });
 await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/${w}-home.png` });
 for (const id of ids.length ? ids : ['about', 'skills', 'projects', 'experience', 'education', 'offclock', 'contact']) {
   await p.evaluate(id => { location.hash = id; }, id); await p.waitForTimeout(4800);

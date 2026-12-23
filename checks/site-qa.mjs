@@ -25,7 +25,7 @@ async function open(viewport, opts = {}) {
   return page;
 }
 const settle = (page, ms = 1900) => page.waitForTimeout(ms);
-const ready = page => page.waitForFunction(() => document.body.dataset.view !== 'loading', null, { timeout: 300000 });
+const ready = page => page.waitForFunction(() => document.body.dataset.room, null, { timeout: 300000 });
 
 // Find a canvas pixel that picks a given section by sampling a grid.
 async function findObject(page, sectionId) {
@@ -44,7 +44,7 @@ async function findObject(page, sectionId) {
 // ---------- desktop ----------
 {
   const page = await open({ width: 1440, height: 900 });
-  await page.waitForTimeout(700); await shot(page, 'd-0-loader');
+  await page.waitForTimeout(700); await shot(page, 'd-0-opening');
   await ready(page); await settle(page, 1500);
   await page.mouse.move(300, 700);
   await shot(page, 'd-1-home');
