@@ -30,9 +30,9 @@ export const SKILLS = [
 // screenshot exists yet.
 export const PROJECTS = [
   { id: 'fireline', title: 'Fireline', featured: true, wins: 2, award: '1st + 3rd place', when: 'Knight Hacks IX · Oct 2026',
-    media: { image: 'assets/projects/fireline.webp' }, tags: ['NVIDIA Jetson', 'YOLO + TensorRT', 'ESP32', 'FastAPI', 'React'],
-    text: 'Awarded 1st and 3rd place at Knight Hacks IX. Fireline is a set of tree-mounted camera units that spot wildfire smoke right on the device, out in forests with no power or internet, then send a single alert of 340 bytes or less over satellite.',
-    links: [['GitHub', 'https://github.com/kateye31/fireline']], note: 'Demo video coming soon.',
+    media: { image: 'assets/projects/fireline.webp' }, tags: ['NVIDIA Jetson', 'YOLO + TensorRT', 'ESP32', 'FastAPI', 'React', 'TypeScript'],
+    text: 'Won 1st and 3rd place at Knight Hacks IX. Tree-mounted camera units spot wildfire smoke on the device, in forests with no power or internet, and send one alert of 340 bytes or less over a satellite link (simulated in the prototype). I built the smoke detection on the NVIDIA Jetson, a YOLO model on TensorRT that has to see smoke in 4 of the last 6 frames, and the React console that maps every unit and sounds the alert.',
+    links: [['GitHub', 'https://github.com/kateye31/fireline']],
     photos: [
       { image: 'kh-team.webp', caption: 'the team + our prototype', alt: 'Katrina and the Fireline team at Knight Hacks IX holding the tree-mounted camera prototype' },
       { image: 'kh-oneethos.webp', caption: 'on stage with OneEthos', alt: 'The Fireline team on stage with the OneEthos judges at Knight Hacks IX' },
@@ -54,17 +54,18 @@ export const PROJECTS = [
   { id: 'lawgic', title: 'Lawgic', when: 'Knight Hacks VIII',
     media: { video: 'assets/projects/lawgic.webm', poster: 'assets/projects/lawgic.webp' }, tags: ['Gemini API', 'React', 'Python'],
     text: 'A full-stack AI legal assistant: file upload, a human-in-the-middle review step and email suggestions, with Gemini behind a Python backend.' },
-  { id: 'cloud', title: 'Cloud Media Processor', when: 'Nov 2025',
+  // Hidden until it has a demo or a repo to link.
+  { id: 'cloud', title: 'Cloud Media Processor', when: 'Nov 2025', hidden: true,
     media: { image: 'assets/photos/cloud.webp' }, tags: ['AWS Lambda', 'S3', 'Rekognition'],
     text: 'A serverless AWS pipeline that processes video uploads, generates thumbnails and detects content. My first step into the cloud.' },
-];
+].filter(p => !p.hidden);
 
 export const EXPERIENCE = [
-  { when: 'Oct 2026 – now', role: 'IIoT Solutions Engineer', org: 'Lockheed Martin', logo: 'lockheed-martin.png',
+  { when: 'Oct 2026 – now', role: 'IIoT Solutions Engineer Intern', org: 'Lockheed Martin', logo: 'lockheed-martin.png',
     text: 'Digital transformation for IIoT in production manufacturing: dashboard analytics UX for business-area insights, integrated into an AWS cloud solution set.' },
   { when: 'Sept 2026 – now', role: 'Engineering Ambassador', org: 'UCF Center for Initiatives in STEM (iSTEM) · Orlando, FL', logo: 'stem.webp',
     text: 'Representing UCF Computer Science at 5+ K-12 school visits and campus events, reaching 6,000+ students.' },
-  { when: 'Aug 2025 – now', role: 'Software Engineer Intern', org: 'UCF Transfer Connect', logo: 'ucf.png',
+  { when: 'Aug 2025 – Nov 2026', role: 'Software Engineer Intern', org: 'UCF Transfer Connect', logo: 'ucf.png',
     text: 'Automated Excel lookups across 40,000+ cells, cut inconsistency detection time 50%+ across 300+ files, and shipped a tool that processes 3,000+ data points in seconds.' },
   { when: 'Jan – May 2026', role: 'Data Science Research Intern', org: 'Spatial Analysis Lab',
     text: 'Python statistics and modeling on how natural disasters affect resource availability; co-authored a research paper.' },
@@ -84,7 +85,7 @@ export const MOMENTS = [
 ];
 
 export const EDUCATION = [
-  { school: 'University of Central Florida', degree: 'B.S. Computer Science', detail: 'Intelligent Robotic Systems', when: '2025 – Dec 2027 (expected)' },
+  { school: 'University of Central Florida', degree: 'B.S. Computer Science', detail: 'Intelligent Robotic Systems', when: '2025 – May 2028 (expected)' },
   { school: 'Florida Atlantic University', degree: 'A.S. Computer Science', detail: 'Dean’s List, Dec 2024', when: '2022 – 2024' },
 ];
 export const AWARDS = ['Knight Research Scholar · UCF, 2026', 'T-LEARN Scholar · UCF, 2026', 'Florida Bright Futures Scholar', 'AI for Work and Life · UNF, 2025'];

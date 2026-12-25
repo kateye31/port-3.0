@@ -64,6 +64,8 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5
   font: 19px/1 var(--hand); color: var(--ink-soft); white-space: nowrap; pointer-events: none; transition: opacity .4s var(--out), visibility 0s .4s;
 }
 [data-room] .room-loading { opacity: 0; visibility: hidden; }
+/* Buttons that open a section wait for the room, since each section opens over it. */
+.topnav button:disabled, .tour:disabled { opacity: .4; cursor: progress; box-shadow: none; transform: none; }
 @media (max-width: 759px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) { .room-loading { left: 50%; top: 66%; } }
 .loader-tri { flex: none; width: 26px; aspect-ratio: 1; background: #25b09b; clip-path: polygon(0 0, 100% 0, 100% 100%); will-change: transform; animation: loader-fold 2s infinite cubic-bezier(.3, 1, 0, 1); }
 @keyframes loader-fold {
@@ -119,6 +121,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5
 [data-view="section"] .hero { visibility: hidden; transition: opacity .3s var(--out), transform .4s var(--out), visibility 0s .4s; }
 .hero-name { margin: 0 0 18px -1%; width: 100%; }
 .hero-role { margin: 0; max-width: 30ch; font: 500 clamp(17px, 1.45vw, 22px)/1.4 var(--text); color: var(--ink); text-wrap: balance; }
+.hero-role span { display: block; }
 .hero-note { margin: 14px 0 26px; font: clamp(19px, 1.5vw, 24px)/1.2 var(--hand); color: var(--ink-soft); rotate: -1.5deg; }
 .tour {
   display: inline-flex; align-items: center; gap: 14px; padding: 10px 22px 8px 26px; border-radius: 999px;

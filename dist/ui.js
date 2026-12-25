@@ -414,9 +414,13 @@ document.addEventListener('room:pick', e => {
   go(section.id);
 });
 
-// The page opens right away; the 3D room fades in behind it once it has loaded.
+// The intro shows right away and the 3D room fades in behind it once it has loaded.
+// Sections open over the room, so the buttons that open them wait for it, and so
+// does a link straight to a section.
 const start = location.hash.slice(1);
-if (start && sectionById(start)) go(start, { push: false }); else goHome({ push: false });
+const waiting = [...document.querySelectorAll('.topnav button, .tour')];
+waiting.forEach(b => { b.disabled = true; });
+goHome({ push: false });
 (async () => {
   const pct = $('#room-pct');
   const setProgress = p => { pct.textContent = `${Math.floor(Math.min(1, p) * 100)}%`; };
@@ -426,12 +430,14 @@ if (start && sectionById(start)) go(start, { push: false }); else goHome({ push:
     room.onAnchors(placeHotspots);
     syncScreen();
     tickClock();
-    if (current) room.goTo(current); else room.home();
+    room.home();
     body.dataset.room = 'ready';
   } catch (error) {
     console.error('The 3D room could not open', error);
     body.classList.add('no-room');
     body.dataset.room = 'failed';
   }
+  waiting.forEach(b => { b.disabled = false; });
+  if (start && sectionById(start)) go(start, { push: false });
   setTimeout(() => $('#room-loading').remove(), 600);
 })();

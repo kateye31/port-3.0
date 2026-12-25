@@ -28,7 +28,7 @@ export function addEducationWall(model) {
   const diploma=group('frame_degree','diploma',3.59);
   box(diploma,'diploma_frame',[.94,.72,.08],[0,0,0],wood);
   box(diploma,'diploma_mat',[.84,.62,.012],[0,0,.046],paper);
-  const diplomaPrint=print('diploma_lettering',['UNIVERSITY OF CENTRAL FLORIDA','B.S. Computer Science','Expected Dec 2027'], '#FFF1DA','#384447',1024,720);
+  const diplomaPrint=print('diploma_lettering',['UNIVERSITY OF CENTRAL FLORIDA','B.S. Computer Science','Expected May 2028'], '#FFF1DA','#384447',1024,720);
   box(diploma,'diploma_print',[.75,.53,.008],[0,0,.057],paper,diplomaPrint);
   // The UCF seal in the bottom-left corner, clear of the centred lettering.
   const seal=new Image();
@@ -37,7 +37,7 @@ export function addEducationWall(model) {
   const board=group('education_corkboard','education_board',2.67);
   box(board,'corkboard_frame',[.94,1.08,.065],[0,0,0],wood);
   box(board,'corkboard_surface',[.85,.99,.018],[0,0,.038],cork);
-  const cards=[['B.S. Computer Science,','UCF'],['Minor in Intelligent','Robotic Systems'],['Expected Dec 2027']];
+  const cards=[['B.S. Computer Science,','UCF'],['Minor in Intelligent','Robotic Systems'],['Expected May 2028']];
   cards.forEach((lines,i)=>{
     const card=new THREE.Group();card.name=`education_card_${i+1}`;card.position.set(i===1?.025:-.015,.32-i*.32,.055);card.rotation.z=THREE.MathUtils.degToRad([2,-3,2][i]);board.add(card);
     box(card,`${card.name}_paper`,[.74,.265,.009],[0,0,0],paper,print(`${card.name}_lettering`,lines,i===1?'#E4EFDF':'#FFF1DA','#384447',1024,360));
