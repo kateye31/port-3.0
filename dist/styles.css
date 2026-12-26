@@ -122,6 +122,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5
 .hero-name { margin: 0 0 18px -1%; width: 100%; }
 .hero-role { margin: 0; max-width: 30ch; font: 500 clamp(17px, 1.45vw, 22px)/1.4 var(--text); color: var(--ink); text-wrap: balance; }
 .hero-role span { display: block; }
+@media (min-width: 1280px) { .hero-role { max-width: 44ch; } }
 .hero-note { margin: 14px 0 26px; font: clamp(19px, 1.5vw, 24px)/1.2 var(--hand); color: var(--ink-soft); rotate: -1.5deg; }
 .tour {
   display: inline-flex; align-items: center; gap: 14px; padding: 10px 22px 8px 26px; border-radius: 999px;

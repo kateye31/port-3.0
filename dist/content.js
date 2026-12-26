@@ -24,10 +24,8 @@ export const SKILLS = [
   { group: 'People skills', items: ['Leadership', 'Communication', 'Teamwork', 'Time management'] },
 ];
 
-// Featured first (Fireline, LeetField), then Genesis AI and the rest. media is
-// what plays on the desk monitor: demo videos (from my site GIFs), the
-// Phantom Wall YouTube thumbnail, or a screenshot. Unsplash only where no
-// screenshot exists yet.
+// The projects on my résumé, in the same order, plus the Knight’s Escape team board. media is what shows on the
+// desk monitor: screenshots from each project's repo.
 export const PROJECTS = [
   { id: 'fireline', title: 'Fireline', featured: true, wins: 2, award: '1st + 3rd place', when: 'Knight Hacks IX · Oct 2026',
     media: { image: 'assets/projects/fireline.webp' }, tags: ['NVIDIA Jetson', 'YOLO + TensorRT', 'ESP32', 'FastAPI', 'React', 'TypeScript'],
@@ -37,35 +35,30 @@ export const PROJECTS = [
       { image: 'kh-team.webp', caption: 'the team + our prototype', alt: 'Katrina and the Fireline team at Knight Hacks IX holding the tree-mounted camera prototype' },
       { image: 'kh-oneethos.webp', caption: 'on stage with OneEthos', alt: 'The Fireline team on stage with the OneEthos judges at Knight Hacks IX' },
     ] },
-  { id: 'leetfield', title: 'LeetField', featured: true, when: 'Girls Who Code',
-    media: { video: 'assets/projects/leetfield.webm', poster: 'assets/projects/leetfield.webp' }, tags: ['React', 'TypeScript', 'GSAP', 'Gemini API', 'Vite'],
-    text: 'A Stardew Valley–style, gamified LeetCode platform for Girls Who Code: 2,500+ problems, 15+ reusable components and a Gemini tutor that gives debugging feedback in under 500ms. Cut user blockage time by ~40%.',
-    links: [['GitHub', 'https://github.com/kateye31/nov-14-leetfield']] },
-  { id: 'genesis', title: 'Genesis AI', when: 'Senior design · in progress',
-    media: { video: 'assets/projects/genesis.webm', poster: 'assets/projects/genesis.webp' }, tags: ['VR/AR', 'AI', 'Capstone'],
-    text: 'Reimagine reality, redefine recovery: immersive, AI-assisted mixed reality that makes physical rehabilitation more engaging for patients.' },
-  { id: 'phantom', title: 'Phantom Wall', subtitle: 'The Drone Dilemma', when: 'METIL Lab · Oak Ridge National Lab',
-    media: { image: 'assets/projects/phantom.webp' }, tags: ['Computer vision', 'LiDAR', 'Three.js', 'Python'],
-    text: 'A $15.8k non-kinetic drone neutralization proposal: a hydro-projected fake wall on a laminar water screen tricks LiDAR and VSLAM obstacle avoidance into a stop-and-hover, forcing a controlled descent.',
-    links: [['Watch the video', 'https://youtu.be/_lH-aE0-N80']] },
-  { id: 'parallel', title: 'Parallel Computing for Hospitals',
-    media: { video: 'assets/projects/parallel.webm', poster: 'assets/projects/parallel.webp' }, tags: ['R', 'Slurm', 'Bridges-2', 'Linux'],
-    text: 'Parallelized healthcare data processing on the Bridges-2 supercomputer across 256+ CPU cores, cutting execution time by 85%+ with 99.9% pipeline reliability.' },
-  { id: 'lawgic', title: 'Lawgic', when: 'Knight Hacks VIII',
-    media: { video: 'assets/projects/lawgic.webm', poster: 'assets/projects/lawgic.webp' }, tags: ['Gemini API', 'React', 'Python'],
-    text: 'A full-stack AI legal assistant: file upload, a human-in-the-middle review step and email suggestions, with Gemini behind a Python backend.' },
-  // Hidden until it has a demo or a repo to link.
-  { id: 'cloud', title: 'Cloud Media Processor', when: 'Nov 2025', hidden: true,
-    media: { image: 'assets/photos/cloud.webp' }, tags: ['AWS Lambda', 'S3', 'Rekognition'],
-    text: 'A serverless AWS pipeline that processes video uploads, generates thumbnails and detects content. My first step into the cloud.' },
-].filter(p => !p.hidden);
+  { id: 'nightlight', title: 'Nightlight', when: 'Nebius x NVIDIA Global AI Hackathon · Oct 2026',
+    media: { image: 'assets/projects/nightlight.webp' }, tags: ['Python', 'FastAPI', 'JavaScript', 'ESP32', 'Nemotron'],
+    text: 'A live console that ranks 152 homes by danger during a power outage: 1 real ESP32 unit with a heat sensor and SOS button streaming 24-byte packets to FastAPI, and 151 simulated homes based on Census and HHS data for 937 Florida ZIP codes. NVIDIA Nemotron explains why the 20 riskiest homes rank where they do.',
+    links: [['GitHub', 'https://github.com/kateye31/nvidianebius-hackathon']] },
+  { id: 'gridlock', title: 'GridLock', when: 'ShellHacks 2026 · Sept 2026',
+    media: { image: 'assets/projects/gridlock.webp' }, tags: ['Python', 'React', 'Vite', 'GSAP', 'Leaflet', 'OpenStreetMap'],
+    text: 'A Python pipeline pulled 252 power-grid projects out of 712 pages of filings, then line-segment geometry narrowed 4,429 pairs down to 84 real overlaps between utilities. The top match is worth an estimated $280K–$700K.',
+    links: [['Live demo', 'https://kateye31.github.io/shellhack/'], ['GitHub', 'https://github.com/kateye31/shellhack']] },
+  { id: 'knights-escape', title: 'Knight’s Escape', subtitle: 'An OOP Quest', when: 'Girls Who Code · Sept – Nov 2026',
+    media: { image: 'assets/projects/knights-escape.webp' }, tags: ['JavaScript', 'HTML/CSS', 'Git'],
+    text: 'As project lead, I took 4 students through a 2-month build of a 4-level browser game that teaches Java OOP. I wrote the starter game, merged 43 commits from 4 contributors into one live release, and set up a team space for check-ins, tasks and voting. Self-rated OOP confidence rose 48%.',
+    links: [['Play it', 'https://kateye31.github.io/Knights-Escape.-An-OOP-Quest/'], ['GitHub', 'https://github.com/kateye31/Knights-Escape.-An-OOP-Quest']] },
+  { id: 'team-board', title: 'Team Board', subtitle: 'Project management for Knight’s Escape', when: 'Girls Who Code · Oct – Nov 2026',
+    media: { image: 'assets/projects/team-board.webp' }, tags: ['JavaScript', 'HTML/CSS', 'GSAP', 'Firebase'],
+    text: 'The dashboard I built to run the Knight’s Escape team. Each student signs in with a PIN to a 20-second check-in that charts mood and GitHub, VS Code and OOP comfort over the weeks, plus tasks that say exactly which file and line to start on. Council, a phone party game for team decisions, handles live voting, and a mentor-only view tracks attendance and writes meeting notes.',
+    links: [['Open the board', 'https://kateye31.github.io/pm-gwc-proj9/'], ['GitHub', 'https://github.com/kateye31/pm-gwc-proj9']] },
+];
 
 export const EXPERIENCE = [
-  { when: 'Oct 2026 – now', role: 'IIoT Solutions Engineer Intern', org: 'Lockheed Martin', logo: 'lockheed-martin.png',
-    text: 'Digital transformation for IIoT in production manufacturing: dashboard analytics UX for business-area insights, integrated into an AWS cloud solution set.' },
+  { when: 'Nov 2026 – now', role: 'IIoT Solutions Engineer Intern', org: 'Lockheed Martin · Digital Transformation', logo: 'lockheed-martin.png',
+    text: 'Scoping AI automation with project managers and chief engineers to cut validation time 50%, validating data in 5,000+ row sheets across 3 systems, and building an AWS-based IIoT analytics dashboard for manufacturing insights.' },
   { when: 'Sept 2026 – now', role: 'Engineering Ambassador', org: 'UCF Center for Initiatives in STEM (iSTEM) · Orlando, FL', logo: 'stem.webp',
     text: 'Representing UCF Computer Science at 5+ K-12 school visits and campus events, reaching 6,000+ students.' },
-  { when: 'Aug 2025 – Nov 2026', role: 'Software Engineer Intern', org: 'UCF Transfer Connect', logo: 'ucf.png',
+  { when: 'Sept 2025 – Nov 2026', role: 'Software Engineer Intern', org: 'UCF Transfer Connect', logo: 'ucf.png',
     text: 'Automated Excel lookups across 40,000+ cells, cut inconsistency detection time 50%+ across 300+ files, and shipped a tool that processes 3,000+ data points in seconds.' },
   { when: 'Jan – May 2026', role: 'Data Science Research Intern', org: 'Spatial Analysis Lab',
     text: 'Python statistics and modeling on how natural disasters affect resource availability; co-authored a research paper.' },
