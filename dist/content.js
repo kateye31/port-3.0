@@ -24,33 +24,32 @@ export const SKILLS = [
   { group: 'People skills', items: ['Leadership', 'Communication', 'Teamwork', 'Time management'] },
 ];
 
-// The projects on my résumé, in the same order, plus the Knight’s Escape team board. media is what shows on the
-// desk monitor: screenshots from each project's repo.
+// The projects on my résumé, in the same order. media is what shows on the desk
+// monitor: screenshots from each project's repo, or a title card until I have one.
 export const PROJECTS = [
   { id: 'fireline', title: 'Fireline', featured: true, wins: 2, award: '1st + 3rd place', when: 'Knight Hacks IX · Oct 2026',
-    media: { image: 'assets/projects/fireline.webp' }, tags: ['NVIDIA Jetson', 'YOLO + TensorRT', 'ESP32', 'FastAPI', 'React', 'TypeScript'],
-    text: 'Won 1st and 3rd place at Knight Hacks IX. Tree-mounted camera units spot wildfire smoke on the device, in forests with no power or internet, and send one alert of 340 bytes or less over a satellite link (simulated in the prototype). I built the smoke detection on the NVIDIA Jetson, a YOLO model on TensorRT that has to see smoke in 4 of the last 6 frames, and the React console that maps every unit and sounds the alert.',
+    media: { image: 'assets/projects/fireline.webp' }, tags: ['React', 'TypeScript', 'FastAPI', 'Docker', 'NVIDIA Jetson', 'TensorRT', 'YOLO', 'ESP32', 'Azure'],
+    text: 'Won 1st of 34 (One Ethos) and 3rd of 21 (NVIDIA Jetson) at Knight Hacks IX, leading a team of 4. Tree-mounted cameras spot wildfire smoke on an NVIDIA Jetson running YOLO on TensorRT and send 178-byte alerts. I overhauled 8 React/TypeScript components of the console, which maps alerts in real time with Leaflet, and built a FastAPI/WebSocket reset. The full pipeline hit 100% alert success in judging.',
     links: [['GitHub', 'https://github.com/kateye31/fireline']],
     photos: [
       { image: 'kh-team.webp', caption: 'the team + our prototype', alt: 'Katrina and the Fireline team at Knight Hacks IX holding the tree-mounted camera prototype' },
       { image: 'kh-oneethos.webp', caption: 'on stage with OneEthos', alt: 'The Fireline team on stage with the OneEthos judges at Knight Hacks IX' },
     ] },
   { id: 'nightlight', title: 'Nightlight', when: 'Nebius x NVIDIA Global AI Hackathon · Oct 2026',
-    media: { image: 'assets/projects/nightlight.webp' }, tags: ['Python', 'FastAPI', 'JavaScript', 'ESP32', 'Nemotron'],
-    text: 'A live console that ranks 152 homes by danger during a power outage: 1 real ESP32 unit with a heat sensor and SOS button streaming 24-byte packets to FastAPI, and 151 simulated homes based on Census and HHS data for 937 Florida ZIP codes. NVIDIA Nemotron explains why the 20 riskiest homes rank where they do.',
+    media: { image: 'assets/projects/nightlight.webp' }, tags: ['Python', 'FastAPI', 'SQLite', 'JavaScript', 'ESP32'],
+    text: 'A real-time dashboard that ranks 152 homes (1 live, 151 simulated) for outage response. An ESP32 sends heat and SOS data to FastAPI in 24-byte packets every 5 seconds. NVIDIA Nemotron prompts are grounded in computed risk data for the 20 highest-risk homes to limit hallucinations, and turning off its reasoning mode fixed truncated output so crew briefings come back complete.',
     links: [['GitHub', 'https://github.com/kateye31/nvidianebius-hackathon']] },
-  { id: 'gridlock', title: 'GridLock', when: 'ShellHacks 2026 · Sept 2026',
-    media: { image: 'assets/projects/gridlock.webp' }, tags: ['Python', 'React', 'Vite', 'GSAP', 'Leaflet', 'OpenStreetMap'],
-    text: 'A Python pipeline pulled 252 power-grid projects out of 712 pages of filings, then line-segment geometry narrowed 4,429 pairs down to 84 real overlaps between utilities. The top match is worth an estimated $280K–$700K.',
-    links: [['Live demo', 'https://kateye31.github.io/shellhack/'], ['GitHub', 'https://github.com/kateye31/shellhack']] },
-  { id: 'knights-escape', title: 'Knight’s Escape', subtitle: 'An OOP Quest', when: 'Girls Who Code · Sept – Nov 2026',
-    media: { image: 'assets/projects/knights-escape.webp' }, tags: ['JavaScript', 'HTML/CSS', 'Git'],
-    text: 'As project lead, I took 4 students through a 2-month build of a 4-level browser game that teaches Java OOP. I wrote the starter game, merged 43 commits from 4 contributors into one live release, and set up a team space for check-ins, tasks and voting. Self-rated OOP confidence rose 48%.',
-    links: [['Play it', 'https://kateye31.github.io/Knights-Escape.-An-OOP-Quest/'], ['GitHub', 'https://github.com/kateye31/Knights-Escape.-An-OOP-Quest']] },
-  { id: 'team-board', title: 'Team Board', subtitle: 'Project management for Knight’s Escape', when: 'Girls Who Code · Oct – Nov 2026',
-    media: { image: 'assets/projects/team-board.webp' }, tags: ['JavaScript', 'HTML/CSS', 'GSAP', 'Firebase'],
-    text: 'The dashboard I built to run the Knight’s Escape team. Each student signs in with a PIN to a 20-second check-in that charts mood and GitHub, VS Code and OOP comfort over the weeks, plus tasks that say exactly which file and line to start on. Council, a phone party game for team decisions, handles live voting, and a mentor-only view tracks attendance and writes meeting notes.',
+  { id: 'quest-board', title: 'Quest Board', when: 'Girls Who Code · Oct – Nov 2026',
+    media: { image: 'assets/projects/team-board.webp' }, tags: ['JavaScript', 'Firebase Firestore', 'Node.js', 'Chrome DevTools', 'Python', 'GSAP'],
+    text: 'A real-time project management platform for the Knight’s Escape team, built with Firebase and GSAP and syncing 6 data collections. An async catch-up mode doubled team input, from 28 to 56 responses. A Firestore adapter deploys 1 codebase to 2 platforms with zero code changes, and end-to-end tests in Node.js and Chrome DevTools check 2-device sync with 30+ assertions.',
     links: [['Open the board', 'https://kateye31.github.io/pm-gwc-proj9/'], ['GitHub', 'https://github.com/kateye31/pm-gwc-proj9']] },
+  { id: 'knights-escape', title: 'Knight’s Escape', subtitle: 'An OOP Quest', when: 'Girls Who Code Project Lead · Sept – Nov 2026',
+    media: { image: 'assets/projects/knights-escape.webp' }, tags: ['JavaScript', 'HTML/CSS', 'Git'],
+    text: 'I led 4 students to ship a 4-level JavaScript game that teaches Java OOP in 2 months, and self-rated OOP confidence rose 48%. I set up the JavaScript codebase and the Git workflow, and merged 43 commits from 4 contributors.',
+    links: [['Play it', 'https://kateye31.github.io/Knights-Escape.-An-OOP-Quest/'], ['GitHub', 'https://github.com/kateye31/Knights-Escape.-An-OOP-Quest']] },
+  { id: 'tidemark', title: 'Tidemark', subtitle: 'Flood-protected transformer concept', when: 'Siemens Energy (now Omterra) HackSTEM · Oct 2026 – now',
+    media: { image: 'assets/projects/tidemark.webp', aside: 'On the computer: a title card until I have photos.' },
+    text: 'Selected as a finalist out of 29 teams for a flood-protection kit for transformers, projected to cost 76% less than $2,100+ sensors.' },
 ];
 
 export const EXPERIENCE = [

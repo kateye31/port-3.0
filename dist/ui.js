@@ -62,7 +62,7 @@ const render = {
         <h3 class="card-title">${esc(p.title)}${p.subtitle ? `<small>${esc(p.subtitle)}</small>` : ''}</h3>
         ${p.when ? `<p class="hand when">${esc(p.when)}</p>` : ''}
         ${p.wins ? `<p class="card-wins" aria-label="${p.wins} wins">${'<img src="assets/drawn/trophy.png" alt="" width="290" height="325">'.repeat(p.wins)}<span class="hand">${esc(p.award || `${p.wins} wins!`)}</span></p>` : ''}
-        <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        ${p.tags ? `<ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
         <p class="card-text">${esc(p.text)}</p>
         ${p.note ? `<p class="hand card-note">${esc(p.note)}</p>` : ''}
         ${p.links ? `<p class="card-links">${p.links.map(([label, href]) => `<a href="${href}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">↗</span></a>`).join('')}</p>` : ''}
@@ -75,7 +75,7 @@ const render = {
       <p class="pp-now"><span class="pp-count tabular">project ${projectIndex + 1} / ${PROJECTS.length}</span><b class="pp-title">${esc(p.title)}</b></p>
       <button class="pp-btn pp-next" data-project-step="1" data-cursor="next" aria-label="Next project"><img src="assets/drawn/scribble-b.webp" alt="" width="986" height="506"></button>
     </nav>
-    <p class="aside">${p.media.video ? 'The demo is playing on the computer.' : p.media.image.includes('photos/') ? 'Photo: Unsplash, until a demo is ready.' : 'On the computer: a screenshot of the project.'}</p>`;
+    <p class="aside">${p.media.aside ? esc(p.media.aside) : p.media.video ? 'The demo is playing on the computer.' : p.media.image.includes('photos/') ? 'Photo: Unsplash, until a demo is ready.' : 'On the computer: a screenshot of the project.'}</p>`;
   },
   books: () => `
     <p class="lede">My favourites, and a few current reads.</p>
