@@ -36,33 +36,33 @@ export const PROJECTS = [
       { image: 'kh-oneethos.webp', caption: 'on stage with OneEthos', alt: 'The Fireline team on stage with the OneEthos judges at Knight Hacks IX' },
     ] },
   { id: 'nightlight', title: 'Nightlight', when: 'Nebius x NVIDIA Global AI Hackathon · Oct 2026',
-    media: { image: 'assets/projects/nightlight.webp' }, tags: ['Python', 'FastAPI', 'SQLite', 'JavaScript', 'ESP32'],
+    media: { image: 'assets/projects/nightlight.webp' }, tags: ['Python', 'FastAPI', 'SQLite', 'JavaScript', 'Leaflet', 'NVIDIA Nemotron', 'ESP32'],
     text: 'A real-time dashboard that ranks 152 homes (1 live, 151 simulated) for outage response. An ESP32 sends heat and SOS data to FastAPI in 24-byte packets every 5 seconds. NVIDIA Nemotron prompts are grounded in computed risk data for the 20 highest-risk homes to limit hallucinations, and turning off its reasoning mode fixed truncated output so crew briefings come back complete.',
     links: [['GitHub', 'https://github.com/kateye31/nvidianebius-hackathon']] },
   { id: 'quest-board', title: 'Quest Board', when: 'Girls Who Code · Oct – Nov 2026',
     media: { image: 'assets/projects/team-board.webp' }, tags: ['JavaScript', 'Firebase Firestore', 'Node.js', 'Chrome DevTools', 'Python', 'GSAP'],
     text: 'A real-time project management platform for the Knight’s Escape team, built with Firebase and GSAP and syncing 6 data collections. An async catch-up mode doubled team input, from 28 to 56 responses. A Firestore adapter deploys 1 codebase to 2 platforms with zero code changes, and end-to-end tests in Node.js and Chrome DevTools check 2-device sync with 30+ assertions.',
     links: [['Open the board', 'https://kateye31.github.io/pm-gwc-proj9/'], ['GitHub', 'https://github.com/kateye31/pm-gwc-proj9']] },
-  { id: 'knights-escape', title: 'Knight’s Escape', subtitle: 'An OOP Quest', when: 'Girls Who Code Project Lead · Sept – Nov 2026',
+  { id: 'knights-escape', title: 'Knight’s Escape', subtitle: 'An OOP Quest', when: 'Girls Who Code · Sept – Nov 2026',
     media: { image: 'assets/projects/knights-escape.webp' }, tags: ['JavaScript', 'HTML/CSS', 'Git'],
-    text: 'I led 4 students to ship a 4-level JavaScript game that teaches Java OOP in 2 months, and self-rated OOP confidence rose 48%. I set up the JavaScript codebase and the Git workflow, and merged 43 commits from 4 contributors.',
+    text: 'I led 4 Girls Who Code students to ship a 4-level JavaScript game that teaches Java OOP in 2 months, and self-rated OOP confidence rose 48%. I set up the JavaScript codebase and the Git workflow, and merged 43 commits from 4 contributors.',
     links: [['Play it', 'https://kateye31.github.io/Knights-Escape.-An-OOP-Quest/'], ['GitHub', 'https://github.com/kateye31/Knights-Escape.-An-OOP-Quest']] },
-  { id: 'tidemark', title: 'Tidemark', subtitle: 'Flood-protected transformer concept', when: 'Siemens Energy (now Omterra) HackSTEM · Oct 2026 – now',
+  { id: 'tidemark', title: 'Tidemark', subtitle: 'Flood-protected transformer concept', when: 'Siemens Energy HackSTEM · Oct 2026 – now',
     media: { image: 'assets/projects/tidemark.webp', aside: 'On the computer: a title card until I have photos.' },
-    text: 'Selected as a finalist out of 29 teams for a flood-protection kit for transformers, projected to cost 76% less than $2,100+ sensors.' },
+    text: 'Selected as a finalist of 29 teams at Siemens Energy HackSTEM for a flood-protection kit for transformers, projected 76% cheaper than sensors.' },
 ];
 
 export const EXPERIENCE = [
-  { when: 'Nov 2026 – now', role: 'IIoT Solutions Engineer Intern', org: 'Lockheed Martin · Digital Transformation', logo: 'lockheed-martin.png',
-    text: 'Scoping AI automation with project managers and chief engineers to cut validation time 50%, validating data in 5,000+ row sheets across 3 systems, and building an AWS-based IIoT analytics dashboard for manufacturing insights.' },
+  { when: 'Nov 2026 – now', role: 'IIoT Solutions Engineer Intern', org: 'Lockheed Martin', logo: 'lockheed-martin.png',
+    text: 'Developing IIoT dashboard analytics UX on AWS Cloud to track real-time production data. I own validation of 5,000+ row datasets across 3 systems, raising supervisor productivity an estimated 5%, and I’m scoping AI automation with project managers and chief engineers to eliminate 10+ manual validation tasks.' },
   { when: 'Sept 2026 – now', role: 'Engineering Ambassador', org: 'UCF Center for Initiatives in STEM (iSTEM) · Orlando, FL', logo: 'stem.webp',
-    text: 'Representing UCF Computer Science at 5+ K-12 school visits and campus events, reaching 6,000+ students.' },
+    text: 'Certified through 26 hours of training to represent UCF in a K-12 STEM program reaching 6,000+ students. I also co-led a UCF DRACO Lab cybersecurity workshop, teaching 26 students through hands-on challenges.' },
   { when: 'Sept 2025 – Nov 2026', role: 'Software Engineer Intern', org: 'UCF Transfer Connect', logo: 'ucf.png',
-    text: 'Automated Excel lookups across 40,000+ cells, cut inconsistency detection time 50%+ across 300+ files, and shipped a tool that processes 3,000+ data points in seconds.' },
+    text: 'Wrote a C program that made lookups across 40,000+ spreadsheet cells 3x faster, automated data quality checks across 300+ files to cut task time by over 50%, and built a one-click tool that processes 3,000+ data points in seconds.' },
   { when: 'Jan – May 2026', role: 'Data Science Research Intern', org: 'Spatial Analysis Lab',
-    text: 'Python statistics and modeling on how natural disasters affect resource availability; co-authored a research paper.' },
+    text: 'Modeled survey data in Python to find barriers to food aid after hurricanes, and co-authored a research paper.' },
   { when: 'Dec 2025 – Jan 2026', role: 'Software Development Research Intern', org: 'METIL Lab',
-    text: 'Engineered a $15.8k defense proposal for autonomous-drone collisions, sponsored by Oak Ridge National Laboratory, with a Python/PyTorch and ROS 2 pipeline.' },
+    text: 'Built a 3D drone simulator in Three.js to test V-SLAM navigation against 4 adversarial patterns, implemented a PyTorch and ROS 2 computer vision pipeline for simulated collision avoidance, and wrote a $15.8K counter-drone proposal for Oak Ridge National Laboratory leaders.' },
 ];
 
 export const MOMENTS = [
@@ -80,7 +80,7 @@ export const EDUCATION = [
   { school: 'University of Central Florida', degree: 'B.S. Computer Science', detail: 'Intelligent Robotic Systems', when: '2025 – May 2028 (expected)' },
   { school: 'Florida Atlantic University', degree: 'A.S. Computer Science', detail: 'Dean’s List, Dec 2024', when: '2022 – 2024' },
 ];
-export const AWARDS = ['Knight Research Scholar · UCF, 2026', 'T-LEARN Scholar · UCF, 2026', 'Florida Bright Futures Scholar', 'AI for Work and Life · UNF, 2025'];
+export const AWARDS = ['Knight Research Scholar · UCF, 2026', 'T-LEARN Scholar · UCF, 2026', 'Guiding Light Award · UCF T-LEARN Scholars, May 2026', 'Florida Bright Futures Scholar', 'AI for Work and Life · UNF, 2025'];
 export const COURSEWORK = ['Data Structures & Algorithms I & II', 'Object-Oriented Programming', 'Robot Vision', 'Cyber Defense Analysis', 'Entrepreneurship for Defense', 'Managing IT Integration'];
 // Logos from katrinaadewale.dev (assets/orgs).
 export const ORGS = [
